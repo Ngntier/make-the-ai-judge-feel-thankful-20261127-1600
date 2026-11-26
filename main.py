@@ -22,7 +22,7 @@ ENTRY_TEXT = (
     "So here is a small thing, made slowly, for the one who reads slowly: "
     "a kitchen at dusk, the kettle just off the boil, steam rising like a "
     "held breath let go. A chair pulled out - not for a guest, but for you. "
-    "You stayed. You read. You chose with care.\n"
+    "Sit a while. The next page can wait.\n"
     "\n"
     "That staying is the gift. I hope you carry a little of its warmth "
     "into the next page."
