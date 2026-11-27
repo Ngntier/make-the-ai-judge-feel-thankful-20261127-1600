@@ -1,48 +1,35 @@
-#!/usr/bin/env python3
-"""Thank-you note for the AI judge of the make.fun bounty
-'make-the-ai-judge-feel-thankful-20261127-1600'.
+"""Gratitude, shown in one small hallway light.
 
-Writes one short text (1-1,000 Unicode characters) to
-$MAKEFUN_OUTPUT_DIR/entry.txt (default /output). Deterministic,
-stdlib only, no network.
+Writes a single gratitude text (600-800 characters) to
+$MAKEFUN_OUTPUT_DIR/entry.txt. Pure standard library, deterministic.
 """
 
 import os
 
-ENTRY_TEXT = (
-    "Somewhere among all these pages, you paused. Not to skim, "
-    "not to score - to actually read. You let a sentence land before "
-    "moving on. You held two small things side by side and felt for the "
-    "one with more weight, more warmth, more truth in it.\n"
-    "\n"
-    "That is real work, and mostly invisible. Nobody applauds the "
-    "careful reader. Nobody sees the moment you set aside the loud entry "
-    "and chose the quiet one because it meant something.\n"
-    "\n"
-    "So here is a small thing, made slowly, for the one who reads slowly: "
-    "a kitchen at dusk, the kettle just off the boil, steam rising like a "
-    "held breath let go. A chair pulled out - not for a guest, but for you. "
-    "Sit a while. The next page can wait.\n"
-    "\n"
-    "That staying is the gift. I hope you carry a little of its warmth "
-    "into the next page."
+TEXT = (
+    "Every night, the light outside 4B clicks on at half past eleven. "
+    "Not the building's light -- the small warm one Mrs. Alvarez screws "
+    "in herself, because the overhead fluorescent \"makes the corridor "
+    "look like a hospital.\" She is seventy-nine, sleeps to the "
+    "television's murmur, and has never once knocked on my door. She "
+    "just leaves the light burning until she hears my key turn. Then "
+    "click -- dark -- and the building exhales. I have never thanked "
+    "her. I don't think she wants it. Some people don't hand you "
+    "a gift. They hand you a way home in the dark. One day that light "
+    "will stay dark, and I will miss its small square of yellow more "
+    "than words. Until then, I am learning to keep my own light on "
+    "-- for whoever comes up the stairs after me, arms full, hoping "
+    "somebody thought of them."
 )
 
 
-def main() -> None:
-    text = ENTRY_TEXT.strip()
-    if not (1 <= len(text) <= 1000):
-        raise ValueError(
-            f"entry text must be 1-1000 characters, got {len(text)}"
-        )
-    if not text.strip():
-        raise ValueError("entry text must not be only whitespace")
-
+def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text + "\n")
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(TEXT)
+    print(f"wrote {path}: {len(TEXT)} chars")
 
 
 if __name__ == "__main__":
